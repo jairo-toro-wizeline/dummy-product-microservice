@@ -1,0 +1,93 @@
+### Health Check
+GET http://localhost:3000/health
+
+### Get All Products
+GET http://localhost:3000/api/products
+Authorization: Bearer your-secret-bearer-token-change-this-in-production
+
+### Create Product - Laptop
+POST http://localhost:3000/api/products
+Authorization: Bearer your-secret-bearer-token-change-this-in-production
+Content-Type: application/json
+
+{
+  "name": "Laptop",
+  "description": "Gaming laptop with RTX 4080",
+  "sku": "LAP-001",
+  "price": 1299.99,
+  "stock": 50,
+  "minStock": 5
+}
+
+### Create Product - Mouse
+POST http://localhost:3000/api/products
+Authorization: Bearer your-secret-bearer-token-change-this-in-production
+Content-Type: application/json
+
+{
+  "name": "Wireless Mouse",
+  "description": "Ergonomic wireless mouse",
+  "sku": "MOU-001",
+  "price": 29.99,
+  "stock": 200,
+  "minStock": 20
+}
+
+### Create Product - Keyboard
+POST http://localhost:3000/api/products
+Authorization: Bearer your-secret-bearer-token-change-this-in-production
+Content-Type: application/json
+
+{
+  "name": "Mechanical Keyboard",
+  "description": "RGB mechanical keyboard",
+  "sku": "KEY-001",
+  "price": 149.99,
+  "stock": 75,
+  "minStock": 10
+}
+
+### Get Product by ID (replace with actual ID)
+GET http://localhost:3000/api/products/0108dd57-2714-4d81-8f65-4cc821ee9150
+Authorization: Bearer your-secret-bearer-token-change-this-in-production
+
+### Update Product Stock (replace with actual ID)
+PUT http://localhost:3000/api/products/0108dd57-2714-4d81-8f65-4cc821ee9150/stock
+Authorization: Bearer your-secret-bearer-token-change-this-in-production
+Content-Type: application/json
+
+{
+  "stock": 45
+}
+
+### Delete Product (replace with actual ID)
+DELETE http://localhost:3000/api/products/0108dd57-2714-4d81-8f65-4cc821ee9150
+Authorization: Bearer your-secret-bearer-token-change-this-in-production
+
+### Test - Missing Authorization Header
+GET http://localhost:3000/api/products
+
+### Test - Invalid Token
+GET http://localhost:3000/api/products
+Authorization: Bearer invalid-token
+
+### Test - Create Product with Missing Fields
+POST http://localhost:3000/api/products
+Authorization: Bearer your-secret-bearer-token-change-this-in-production
+Content-Type: application/json
+
+{
+  "name": "Incomplete Product"
+}
+
+### Test - Create Product with Duplicate SKU
+POST http://localhost:3000/api/products
+Authorization: Bearer your-secret-bearer-token-change-this-in-production
+Content-Type: application/json
+
+{
+  "name": "Duplicate",
+  "sku": "LAP-001",
+  "price": 999.99,
+  "stock": 10
+}
